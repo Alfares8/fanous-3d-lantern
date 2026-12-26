@@ -80,7 +80,8 @@ export function OrderDialog({ config, quote, language, texts, onClose }: OrderDi
             <p className="mt-2 text-pretty">{design}</p>
             <Field label={form.name} name="name" minLength={2} maxLength={80} autoComplete="given-name" />
             <Field label={form.city} name="city" minLength={2} maxLength={80} autoComplete="address-level2" />
-            <Field label={form.quantity} name="quantity" type="number" min={1} max={MAX_QUANTITY} value={quantity} inputMode="numeric" onChange={(event) => setQuantity(event.target.value)} />
+            {/* In an Arabic page Chrome would write ٣ here and the price next to it with 3. */}
+            <Field label={form.quantity} lang="en" name="quantity" type="number" min={1} max={MAX_QUANTITY} value={quantity} inputMode="numeric" onChange={(event) => setQuantity(event.target.value)} />
             {status.step === 'form' && status.failure && (
               <p role="alert" className="mt-4 border-s-4 border-ember ps-3 text-sm">
                 {status.failure === 'too-many' ? form.tooMany : form.failed}
