@@ -7,7 +7,7 @@ export const es: Texts = {
   sides: { 6: 'Seis lados', 8: 'Ocho lados' },
   patterns: { khatam: 'Khatam', shams: 'Shams', thurayya: 'Thurayya' },
   metals: { brass: 'Latón', copper: 'Cobre', steel: 'Acero negro' },
-  glass: { amber: 'Ámbar', emerald: 'Esmeralda', cobalt: 'Cobalto', clear: 'Transparente' },
+  glass: { amber: 'Ámbar', emerald: 'Esmeralda', cobalt: 'Cobalto', clear: 'Claro' },
   sizes: { small: '35 cm', medium: '50 cm', large: '70 cm' },
   drawing: 'Plano de corte de un lado',
   download: 'Descargar archivo de corte (SVG)',

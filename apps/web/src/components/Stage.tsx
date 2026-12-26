@@ -50,8 +50,8 @@ export function Stage({ config, texts }: StageProps) {
   return (
     <>
       <canvas ref={canvas} className="absolute inset-0 size-full cursor-grab active:cursor-grabbing" role="img" aria-label={texts.stage} />
-      <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-between gap-x-6 bg-linear-to-t from-night to-transparent px-5 pt-10 pb-3 sm:px-8 sm:pb-6">
-        <div role="group" aria-label={texts.viewsLabel} className="flex gap-5">
+      <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-between gap-x-3 bg-linear-to-t text-sm sm:text-base from-night to-transparent px-5 pt-10 pb-3 sm:px-8 sm:pb-6">
+        <div role="group" aria-label={texts.viewsLabel} className="flex gap-4 sm:gap-5">
           {VIEWS.map((option) => (
             <button
               key={option}
@@ -66,7 +66,7 @@ export function Stage({ config, texts }: StageProps) {
         </div>
         <button
           type="button"
-          className="min-h-11 border border-paper/60 px-4 text-paper hover:border-paper"
+          className="min-h-11 border border-paper/60 px-3 text-paper sm:px-4 hover:border-paper"
           onClick={() => setLit((on) => !on)}
         >
           {lit ? texts.lightOff : texts.lightOn}

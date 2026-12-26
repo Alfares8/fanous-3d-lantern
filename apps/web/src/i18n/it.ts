@@ -7,7 +7,7 @@ export const it: Texts = {
   sides: { 6: 'Sei lati', 8: 'Otto lati' },
   patterns: { khatam: 'Khatam', shams: 'Shams', thurayya: 'Thurayya' },
   metals: { brass: 'Ottone', copper: 'Rame', steel: 'Acciaio nero' },
-  glass: { amber: 'Ambra', emerald: 'Smeraldo', cobalt: 'Cobalto', clear: 'Trasparente' },
+  glass: { amber: 'Ambra', emerald: 'Smeraldo', cobalt: 'Cobalto', clear: 'Chiaro' },
   sizes: { small: '35 cm', medium: '50 cm', large: '70 cm' },
   drawing: 'Disegno di taglio di un lato',
   download: 'Scarica il file di taglio (SVG)',

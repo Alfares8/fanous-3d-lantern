@@ -26,7 +26,7 @@ export function OptionGroup<T extends string | number>(props: OptionGroupProps<T
           return (
             <label
               key={option}
-              className="relative flex min-h-11 flex-col items-center justify-end gap-2 px-1 py-2 text-center text-[0.8125rem] leading-tight has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink"
+              className="relative flex min-h-11 flex-col items-center justify-end gap-2 px-1 py-2 text-center text-xs min-[360px]:text-[0.8125rem] leading-tight has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink"
             >
               <input
                 type="radio"

@@ -19,7 +19,7 @@ export function TitleBlock({ quote, language, texts }: PriceProps) {
   return (
     <dl className="mt-2 grid grid-cols-2 border-s border-t border-ink text-sm">
       {rows.map(([label, value]) => (
-        <div key={label} className="flex items-baseline justify-between gap-2 border-e border-b border-ink px-3 py-2.5">
+        <div key={label} className="flex items-baseline justify-between gap-1 border-e border-b border-ink px-2 py-2.5 sm:gap-2 sm:px-3">
           <dt className="text-ink-soft">{label}</dt>
           <dd className="font-medium tabular-nums">{value}</dd>
         </div>

@@ -7,7 +7,7 @@ export const fr: Texts = {
   sides: { 6: 'Six côtés', 8: 'Huit côtés' },
   patterns: { khatam: 'Khatam', shams: 'Chams', thurayya: 'Thourayya' },
   metals: { brass: 'Laiton', copper: 'Cuivre', steel: 'Acier noir' },
-  glass: { amber: 'Ambre', emerald: 'Émeraude', cobalt: 'Cobalt', clear: 'Transparent' },
+  glass: { amber: 'Ambre', emerald: 'Émeraude', cobalt: 'Cobalt', clear: 'Clair' },
   sizes: { small: '35 cm', medium: '50 cm', large: '70 cm' },
   drawing: 'Plan de découpe d’un côté',
   download: 'Télécharger le fichier de découpe (SVG)',
