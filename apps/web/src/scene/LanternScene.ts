@@ -32,6 +32,9 @@ export type View = (typeof VIEWS)[number];
 const LIGHT_POWER = 120;
 const GLASS_GLOW = 0.95;
 const IDLE_SPEED = 0.07;
+/** Below this frame rate the shadows are drawn with a quarter of the pixels. */
+const SMOOTH_FPS = 45;
+const FRAMES_TO_JUDGE = 60;
 
 /**
  * Owns everything WebGL. React only tells it what to show, never how. All motion goes
@@ -56,6 +59,7 @@ export class LanternScene {
   #spin = { boost: 0 };
   #level = { value: 0 };
   #lastFrame = 0;
+  #judged = { frames: 0, seconds: 0 };
 
   constructor(canvas: HTMLCanvasElement, config: LanternConfig, options: { still: boolean }) {
     this.#still = options.still;
@@ -68,7 +72,7 @@ export class LanternScene {
 
     this.#materials = createMaterials(config.metal, config.glass, this.#createReflections());
     this.#scene.background = new Color('#141b3d');
-    this.#scene.add(createRoom(), new HemisphereLight('#4a63d6', '#27337d', 1.5), this.#turntable);
+    this.#scene.add(createRoom(), new HemisphereLight('#5468c0', '#2a3470', 1.15), this.#turntable);
 
     const smallScreen = Math.min(window.innerWidth, window.innerHeight) < 600;
     this.#light.castShadow = true;
@@ -241,9 +245,22 @@ export class LanternScene {
     this.#camera.updateProjectionMatrix();
   }
 
+  /** Six shadow views per frame are the expensive part, so slow devices get smaller ones. */
+  #adaptQuality(seconds: number): void {
+    const { shadow } = this.#light;
+    if (shadow.mapSize.x <= 1024 || this.#judged.frames >= FRAMES_TO_JUDGE) return;
+    this.#judged.frames += 1;
+    this.#judged.seconds += seconds;
+    if (this.#judged.frames < FRAMES_TO_JUDGE || FRAMES_TO_JUDGE / this.#judged.seconds >= SMOOTH_FPS) return;
+    shadow.mapSize.setScalar(1024);
+    shadow.map?.dispose();
+    shadow.map = null;
+  }
+
   #frame(time: number): void {
     const seconds = Math.min((time - this.#lastFrame) / 1000, 0.05);
     this.#lastFrame = time;
+    this.#adaptQuality(seconds);
     if (!this.#still) {
       this.#turntable.rotation.y += (IDLE_SPEED + this.#spin.boost) * seconds;
       // A candle is never quite steady.

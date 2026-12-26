@@ -1,6 +1,6 @@
 import { panelToSvg, toPath, type Lantern, type LanternConfig } from '@fanous/core';
 import { AnimatePresence, motion } from 'framer-motion';
-import { formatNumber, type Language, type Texts } from '../i18n.ts';
+import { directionOf, formatNumber, type Language, type Texts } from '../i18n.ts';
 import { GLASS_LOOK } from '../scene/looks.ts';
 
 interface PanelDrawingProps {
@@ -41,8 +41,8 @@ export function PanelDrawing({ lantern, config, language, texts }: PanelDrawingP
           >
             <rect x={left} y={top} width={width} height={height} className="fill-paper stroke-ink" strokeWidth={unit * 0.55} />
             <path d={toPath(panel.holes)} className="stroke-ink" strokeWidth={unit * 0.38} style={{ fill: GLASS_LOOK[config.glass].color, fillOpacity: 0.42, transition: 'fill 0.5s' }} />
-            <Dimension x1={left} y1={-top + gap * 0.42} x2={-left} y2={-top + gap * 0.42} unit={unit} label={size(width)} />
-            <Dimension x1={-left + gap * 0.42} y1={top} x2={-left + gap * 0.42} y2={-top} unit={unit} label={size(height)} />
+            <Dimension x1={left} y1={-top + gap * 0.42} x2={-left} y2={-top + gap * 0.42} unit={unit} label={size(width)} direction={directionOf(language)} />
+            <Dimension x1={-left + gap * 0.42} y1={top} x2={-left + gap * 0.42} y2={-top} unit={unit} label={size(height)} direction={directionOf(language)} />
           </motion.svg>
         </AnimatePresence>
       </div>
@@ -64,10 +64,11 @@ interface DimensionProps {
   readonly y2: number;
   readonly unit: number;
   readonly label: string;
+  readonly direction: 'rtl' | 'ltr';
 }
 
 /** Dimension line as in a workshop drawing: thin line, two ticks, value alongside. */
-function Dimension({ x1, y1, x2, y2, unit, label }: DimensionProps) {
+function Dimension({ x1, y1, x2, y2, unit, label, direction }: DimensionProps) {
   const vertical = x1 === x2;
   const tick = unit * 1.8;
   const x = (x1 + x2) / 2;
@@ -83,6 +84,7 @@ function Dimension({ x1, y1, x2, y2, unit, label }: DimensionProps) {
         dy={vertical ? unit * 6 : unit * 7}
         transform={vertical ? `rotate(90 ${x} ${y}) translate(0 ${-unit * 9.5})` : undefined}
         textAnchor="middle"
+        direction={direction}
         fontSize={unit * 5}
         className="fill-ink"
         stroke="none"
