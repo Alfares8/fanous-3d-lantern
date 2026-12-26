@@ -1,6 +1,6 @@
 import { panelToSvg, toPath, type Lantern, type LanternConfig } from '@fanous/core';
 import { AnimatePresence, motion } from 'framer-motion';
-import { directionOf, formatNumber, type Language, type Texts } from '../i18n.ts';
+import { formatNumber, LANGUAGES, type Language, type Texts } from '../i18n/index.ts';
 import { GLASS_LOOK } from '../scene/looks.ts';
 
 interface PanelDrawingProps {
@@ -20,6 +20,7 @@ export function PanelDrawing({ lantern, config, language, texts }: PanelDrawingP
   const unit = height / 100;
   const left = -width / 2;
   const top = -height / 2;
+  const { direction } = LANGUAGES[language];
   const size = (value: number) => `${formatNumber(Math.round(value), language)} ${texts.millimetres}`;
 
   return (
@@ -41,8 +42,8 @@ export function PanelDrawing({ lantern, config, language, texts }: PanelDrawingP
           >
             <rect x={left} y={top} width={width} height={height} className="fill-paper stroke-ink" strokeWidth={unit * 0.55} />
             <path d={toPath(panel.holes)} className="stroke-ink" strokeWidth={unit * 0.38} style={{ fill: GLASS_LOOK[config.glass].color, fillOpacity: 0.42, transition: 'fill 0.5s' }} />
-            <Dimension x1={left} y1={-top + gap * 0.42} x2={-left} y2={-top + gap * 0.42} unit={unit} label={size(width)} direction={directionOf(language)} />
-            <Dimension x1={-left + gap * 0.42} y1={top} x2={-left + gap * 0.42} y2={-top} unit={unit} label={size(height)} direction={directionOf(language)} />
+            <Dimension x1={left} y1={-top + gap * 0.42} x2={-left} y2={-top + gap * 0.42} unit={unit} label={size(width)} direction={direction} />
+            <Dimension x1={-left + gap * 0.42} y1={top} x2={-left + gap * 0.42} y2={-top} unit={unit} label={size(height)} direction={direction} />
           </motion.svg>
         </AnimatePresence>
       </div>

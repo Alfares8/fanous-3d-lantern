@@ -1,7 +1,7 @@
 import { PRICE_LINES, type Quote } from '@fanous/core';
 import { animate, motion, useMotionValue, useTransform } from 'framer-motion';
 import { useEffect } from 'react';
-import { formatNumber, formatPrice, type Language, type Texts } from '../i18n.ts';
+import { formatNumber, formatPrice, type Language, type Texts } from '../i18n/index.ts';
 
 interface PriceProps {
   readonly quote: Quote;

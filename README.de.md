@@ -38,6 +38,7 @@ Ohne `VITE_API_URL` läuft die Seite als Demo und sendet nichts. Tests startet `
 ## Warum so gebaut
 
 - **Den Preis berechnet der Server.** Der Browser zeigt ihn mit demselben Code an, aber eine Bestellung mit eigenem Preis wird abgelehnt.
+- **Zwölf Sprachen, je eine Datei.** `apps/web/src/i18n/en.ts` kopieren, übersetzen, in `index.ts` eintragen. Fehlt ein Text, bricht der Build ab.
 - **Preise sind ganze Cent.** So entstehen beim Addieren keine Rundungsfehler.
 - **Der Entwurf steckt in der Adresse.** Wer den Link kopiert, kopiert die Laterne.
 - **Three.js lädt nach dem Formular.** Die Seite ist benutzbar, bevor die 3D-Ansicht fertig ist, und auch ohne WebGL.
@@ -46,6 +47,7 @@ Ohne `VITE_API_URL` läuft die Seite als Demo und sendet nichts. Tests startet `
 
 - Die veröffentlichte Seite ist eine Demo, Bestellungen werden nur im Browser simuliert. Die API läuft auf dem eigenen Rechner oder bei jedem Node.js-Hoster.
 - Material- und Arbeitspreise sind Annahmen.
+- Die übrigen neun Übersetzungen sollte ein Muttersprachler lesen, bevor ein echter Shop sie nutzt.
 - Die Schnittdateien wurden nicht auf einem echten Laser getestet.
 
 Gebaut mit Hilfe von Claude (KI).

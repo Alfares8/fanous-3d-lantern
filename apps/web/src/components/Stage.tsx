@@ -1,7 +1,7 @@
 import type { LanternConfig } from '@fanous/core';
 import { useEffect, useRef, useState } from 'react';
 import type { LanternScene, View } from '../scene/LanternScene.ts';
-import type { Texts } from '../i18n.ts';
+import type { Texts } from '../i18n/index.ts';
 
 const VIEWS: readonly View[] = ['lantern', 'wall', 'detail'];
 

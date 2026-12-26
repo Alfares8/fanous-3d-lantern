@@ -44,6 +44,7 @@ npm run build
 ## Decisions worth knowing
 
 - **The server works out the price.** The browser shows one as well, from the same code, but an order that contains its own price is refused.
+- **Twelve languages, one file each.** Copy `apps/web/src/i18n/en.ts`, translate it, add one line to `index.ts`. A missing text fails the build.
 - **Prices are whole cents.** Sums never pick up floating point errors.
 - **The design lives in the address.** Copy the link and you have copied the lantern.
 - **Three.js loads after the form.** The page can be used before the 3D view is ready, and without WebGL.
@@ -64,6 +65,7 @@ npm run build
 
 - The live page is a demo. GitHub Pages only serves files, so orders are simulated in the browser. The API runs on your own computer or any Node.js host.
 - Material and labour prices are assumptions.
+- Only Arabic, English and German have been proofread. A native speaker should read the other languages before a real shop uses them.
 - The cutting files have not been tested on a real laser.
 
 Built with the help of Claude (AI).

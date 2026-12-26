@@ -2,7 +2,7 @@ import { MAX_QUANTITY, type LanternConfig, type OrderReceipt } from '@fanous/cor
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { isDemo, OrderError, placeOrder, type OrderFailure } from '../api.ts';
-import type { Texts } from '../i18n.ts';
+import type { Texts } from '../i18n/index.ts';
 
 interface OrderDialogProps {
   readonly config: LanternConfig;
