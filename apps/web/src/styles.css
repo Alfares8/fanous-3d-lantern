@@ -1,0 +1,54 @@
+@import 'tailwindcss';
+@import '@fontsource/reem-kufi/arabic-500.css';
+@import '@fontsource/reem-kufi/latin-500.css';
+@import '@fontsource-variable/readex-pro/wght.css';
+
+@theme {
+  --color-night: #141b3d;
+  --color-paper: #e4eaee;
+  --color-ink: #1b2a5c;
+  --color-ink-soft: #52608b;
+  --color-rule: #b4c1d1;
+  --color-ember: #f0a23c;
+  --font-display: 'Reem Kufi', sans-serif;
+  --font-sans: 'Readex Pro Variable', sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-night);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+  }
+  button,
+  a,
+  label {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:not(:disabled),
+  label:has(input) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  .on-night :focus-visible {
+    outline-color: var(--color-paper);
+  }
+  dialog::backdrop {
+    background: rgb(20 27 61 / 0.72);
+  }
+}
+
+@layer components {
+  /* Millimetre paper behind the cutting drawing. */
+  .grid-paper {
+    background-image:
+      linear-gradient(rgb(27 42 92 / 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(27 42 92 / 0.07) 1px, transparent 1px);
+    background-size: 12px 12px;
+    background-position: center;
+  }
+}
