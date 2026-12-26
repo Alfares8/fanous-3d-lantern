@@ -29,7 +29,7 @@ export function App() {
         <main className="relative flex flex-col bg-paper lg:overflow-y-auto">
           <div className="flex-1 px-5 pt-6 pb-8 sm:px-8">
             <h1 className="font-display text-6xl leading-none">{texts.brand}</h1>
-            <p className="mt-3 mb-6 max-w-sm text-lg leading-relaxed">{texts.intro}</p>
+            <p className="mt-3 mb-6 max-w-sm text-lg leading-relaxed text-balance">{texts.intro}</p>
 
             <OptionGroup name="sides" legend={texts.groups.sides} options={SIDES} value={config.sides} labelOf={(id) => texts.sides[id]} sampleOf={(id) => <PlanSample sides={id} />} onChange={(id) => change('sides', id)} />
             <OptionGroup name="pattern" legend={texts.groups.pattern} options={PATTERN_IDS} value={config.pattern} labelOf={(id) => texts.patterns[id]} sampleOf={(id) => <PatternSample pattern={id} />} onChange={(id) => change('pattern', id)} />
@@ -52,7 +52,7 @@ export function App() {
           </footer>
         </main>
       </div>
-      {ordering && <OrderDialog config={config} texts={texts} onClose={() => setOrdering(false)} />}
+      {ordering && <OrderDialog config={config} quote={price} language={language} texts={texts} onClose={() => setOrdering(false)} />}
     </MotionConfig>
   );
 }

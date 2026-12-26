@@ -43,7 +43,7 @@ export const LANGUAGE_IDS = Object.keys(LANGUAGES) as Language[];
 export const DEFAULT_LANGUAGE: Language = 'ar';
 
 export const formatPrice = (cents: number, language: Language): string =>
-  new Intl.NumberFormat(LANGUAGES[language].locale, { style: 'currency', currency: 'EUR', currencyDisplay: 'narrowSymbol' }).format(cents / 100);
+  new Intl.NumberFormat(LANGUAGES[language].locale, { style: 'currency', currency: 'EUR', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 }).format(cents / 100);
 
 export const formatNumber = (value: number, language: Language): string =>
   new Intl.NumberFormat(LANGUAGES[language].locale, { maximumFractionDigits: 1 }).format(value);

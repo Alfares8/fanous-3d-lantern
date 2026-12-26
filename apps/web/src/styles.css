@@ -43,6 +43,11 @@
 }
 
 @layer components {
+  /* Reem Kufi has a very narrow space. */
+  .font-display {
+    word-spacing: 0.14em;
+  }
+
   /* Millimetre paper behind the cutting drawing. */
   .grid-paper {
     background-image:

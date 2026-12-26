@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { configSchema, DEFAULT_CONFIG, orderSchema, PRICE_LINES, quote } from '../src/index.ts';
 
 describe('quote', () => {
-  it('sums whole cents', () => {
+  it('has round prices that add up', () => {
     const result = quote(DEFAULT_CONFIG);
     expect(result.total).toBe(PRICE_LINES.reduce((sum, line) => sum + result.lines[line], 0));
-    expect(Number.isInteger(result.total)).toBe(true);
+    for (const amount of Object.values(result.lines)) expect(amount % 100).toBe(0);
   });
 
   it('charges more for a larger lantern', () => {
