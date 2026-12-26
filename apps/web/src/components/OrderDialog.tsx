@@ -21,10 +21,8 @@ type Status =
 export function OrderDialog({ config, quote, language, texts, onClose }: OrderDialogProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [status, setStatus] = useState<Status>({ step: 'form' });
-  const [quantity, setQuantity] = useState('1');
+  const [quantity, setQuantity] = useState(1);
   const { form } = texts;
-  // While the field is empty or out of range, the price of a single lantern stays.
-  const pieces = Number(quantity) >= 1 && Number(quantity) <= MAX_QUANTITY ? Math.floor(Number(quantity)) : 1;
   const design = [
     texts.sides[config.sides],
     texts.patterns[config.pattern],
@@ -44,7 +42,7 @@ export function OrderDialog({ config, quote, language, texts, onClose }: OrderDi
         config,
         name: String(data.get('name')),
         city: String(data.get('city')),
-        quantity: pieces,
+        quantity,
       });
       setStatus({ step: 'done', receipt });
     } catch (error) {
@@ -80,8 +78,15 @@ export function OrderDialog({ config, quote, language, texts, onClose }: OrderDi
             <p className="mt-2 text-pretty">{design}</p>
             <Field label={form.name} name="name" minLength={2} maxLength={80} autoComplete="given-name" />
             <Field label={form.city} name="city" minLength={2} maxLength={80} autoComplete="address-level2" />
-            {/* In an Arabic page Chrome would write ٣ here and the price next to it with 3. */}
-            <Field label={form.quantity} lang="en" name="quantity" type="number" min={1} max={MAX_QUANTITY} value={quantity} inputMode="numeric" onChange={(event) => setQuantity(event.target.value)} />
+            {/* A list, because an Arabic Chrome writes ٣ into number fields while the price next to it says 3. */}
+            <label className="mt-4 block text-sm">
+              {form.quantity}
+              <select name="quantity" value={quantity} className={FIELD} onChange={(event) => setQuantity(Number(event.target.value))}>
+                {Array.from({ length: MAX_QUANTITY }, (_, index) => (
+                  <option key={index}>{index + 1}</option>
+                ))}
+              </select>
+            </label>
             {status.step === 'form' && status.failure && (
               <p role="alert" className="mt-4 border-s-4 border-ember ps-3 text-sm">
                 {status.failure === 'too-many' ? form.tooMany : form.failed}
@@ -89,7 +94,7 @@ export function OrderDialog({ config, quote, language, texts, onClose }: OrderDi
             )}
             <p className="mt-5 flex items-baseline justify-between border-t border-ink pt-3">
               {texts.total}
-              <span className="font-display text-3xl tabular-nums">{formatPrice(quote.total * pieces, language)}</span>
+              <span className="font-display text-3xl tabular-nums">{formatPrice(quote.total * quantity, language)}</span>
             </p>
             <div className="mt-3 flex gap-3">
               <button type="submit" disabled={status.step === 'sending'} className="min-h-12 flex-1 bg-ink px-5 font-medium text-paper disabled:opacity-60">
@@ -105,6 +110,8 @@ export function OrderDialog({ config, quote, language, texts, onClose }: OrderDi
   );
 }
 
+const FIELD = 'mt-1 block min-h-12 w-full border border-ink-soft bg-transparent px-3 text-base text-ink';
+
 interface FieldProps extends React.InputHTMLAttributes<HTMLInputElement> {
   readonly label: string;
 }
@@ -113,7 +120,7 @@ function Field({ label, ...input }: FieldProps) {
   return (
     <label className="mt-4 block text-sm">
       {label}
-      <input required className="mt-1 block min-h-12 w-full border border-ink-soft bg-transparent px-3 text-base text-ink" {...input} />
+      <input required className={FIELD} {...input} />
     </label>
   );
 }
